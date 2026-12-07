@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 # governance.yml — single wrapper calling the shared estate governance bundle
-# in hyperpolymath/standards instead of carrying per-repo copies.
+# in hyperpolymath/standards (now metadatastician/standards) instead of
+# carrying per-repo copies.
 #
 # Replaces the per-repo governance scaffolding removed in the same commit:
 #   quality.yml, guix-nix-policy.yml, npm-bun-blocker.yml, ts-blocker.yml,
@@ -27,7 +28,14 @@ permissions:
   contents: read
 jobs:
   governance:
-    uses: hyperpolymath/standards/.github/workflows/governance-reusable.yml@571cc734cd69fb846032ec77a662aa8ee4fc32cd
+    # standards 75bd599 (main 2026-10-19) is the first commit whose own actions.lock
+    # GitHub accepts at job setup (hypatia PIN-003). 571cc734 died at setup with
+    # "invalid lockfile pin", so this job never ran. Spelled hyperpolymath/standards
+    # (it redirects to metadatastician/standards, same commit): the actions allowlist
+    # inside 75bd599 covers hyperpolymath/* but not metadatastician/*, so the
+    # canonical spelling fails this bundle's own Allowlist Preflight.
+    # This is a 493-commit policy upgrade, not a startup-only repin; see the PR.
+    uses: hyperpolymath/standards/.github/workflows/governance-reusable.yml@75bd5994470661a099df562d6d5ad2fe744dbd66 # standards main 2026-10-19
     permissions:
       actions: read
       contents: read
