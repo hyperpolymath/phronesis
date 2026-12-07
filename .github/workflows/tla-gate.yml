@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MPL-2.0
+# TLA+ Gate — thin caller of the estate's TLA+ gate in
+# hyperpolymath/proven-cicd-and-workflows (templates/tla-gate-caller.yml).
+# Enforcing, at the declared bounds (a model check is tested, not proven):
+# TLC from the pinned, sha256-checked tla2tools.jar v1.7.4 on Java 21 must
+# pass every must_pass config and refute every must_refute config by the
+# invariant named for it. Planted controls prove the judge can say no before
+# its green is credited. Replaces the local tla-consensus.yml, whose fetch of
+# the rolling v1.8.0 asset broke its sha256 pin on every upstream nightly.
+#
+# PhronesisConsensus.cfg      Threshold = 3 = 2F+1: TypeOK, Agreement,
+#                             Validity and ByzantineSafety must all hold.
+# PhronesisConsensus_neg.cfg  Threshold = 2 < 2F+1: TLC must report Agreement
+#                             violated, which shows the quorum bound is
+#                             load-bearing and the invariants are not vacuous.
+#
+# Require `tla / TLA+ verdict` (it replaces "TLC model-check (BFT safety)").
+#
+# Full-SHA pin; this repository has no actions.lock, so there is nothing to
+# de-onboard. No `secrets:`: the gate needs only `contents: read`.
+name: TLA+ Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tla:
+    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/tla-gate.yml@849564df75b93a22887089d854effe0d96db4d0f # cicd-suite main 2026-12-05
+    with:
+      spec_dir: formal
+      spec: PhronesisConsensus.tla
+      must_pass: PhronesisConsensus.cfg
+      must_refute: "PhronesisConsensus_neg.cfg:Agreement"

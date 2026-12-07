@@ -14,7 +14,7 @@ layer that gates the metatheory in CI.
 │   ├── phronesis-ast/         # Rust AST crate
 │   └── phronesis-wasm/        # Rust → WASM compiler target
 ├── formal/                    # TLA+ BFT consensus spec (PhronesisConsensus.tla)
-│                              #   gated by .github/workflows/tla-consensus.yml
+│                              #   gated by .github/workflows/tla-gate.yml
 ├── academic/formal-verification/lean4/
 │                              # Lean 4 metatheory, gated by lean.yml (lake build)
 ├── conformance/               # Conformance suite, gated by conformance.yml
@@ -28,7 +28,8 @@ layer that gates the metatheory in CI.
 === Verification gates
 
 * *Lean 4* (`+lean.yml+`): builds the metatheory with `+lake build+`.
-* *TLA+* (`+tla-consensus.yml+`): model-checks the BFT consensus spec
+* *TLA+* (`+tla-gate.yml+`, a caller of the estate gate in
+proven-cicd-and-workflows): model-checks the BFT consensus spec
 with TLC.
 * *Conformance* (`+conformance.yml+`): runs the language conformance
 suite.

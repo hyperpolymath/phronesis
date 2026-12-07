@@ -1,16 +1,37 @@
 # SPDX-License-Identifier: MPL-2.0
-# SPDX-License-Identifier: MPL-2.0
-name: Scorecards supply-chain security
+# OSSF Scorecard: thin caller of the reusable in
+# hyperpolymath/proven-cicd-and-workflows (templates/scorecard-caller.yml).
+# Do not copy its jobs in here. Replaces the caller of
+# hyperpolymath/standards@571cc734, whose actions.lock GitHub rejects.
+#
+# The job id MUST stay `scorecard`: the contexts `scorecard / Run Scorecard`
+# and `scorecard / Run Scorecard PR` are what branch rules may require.
+#
+# The four permissions MUST be on the job. A job-level block replaces the
+# workflow-level one, and GitHub will not start the reusable with less.
+# Checked with actions/scorecard-check/permissions.sh at the pinned SHA.
+#
+# Full-SHA pin. No secrets: the reusable consumes none.
+name: OSSF Scorecard
+
 on:
+  # pull_request starts `Run Scorecard PR`; it never publishes.
+  pull_request:
+  push:
+    branches: [main]
   branch_protection_rule:
   schedule:
     - cron: '23 4 * * 1'
-permissions: read-all
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  analysis:
+  scorecard:
+    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/scorecard-reusable.yml@849564df75b93a22887089d854effe0d96db4d0f # cicd-suite main 2026-12-05
     permissions:
+      actions: read
       contents: read
       security-events: write
       id-token: write
-    uses: hyperpolymath/standards/.github/workflows/scorecard-reusable.yml@571cc734cd69fb846032ec77a662aa8ee4fc32cd
-    secrets: inherit
