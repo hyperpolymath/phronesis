@@ -44,8 +44,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/scorecard.yml': []
     '.github/workflows/secret-scanner.yml': []
-    '.github/workflows/tla-gate.yml':
+    '.github/workflows/tla-cfg-guard.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/tla-gate.yml': []
     '.github/workflows/workflow-linter.yml':
         - 'actions/checkout@v7.0.1'
 dependencies:
