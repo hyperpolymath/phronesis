@@ -1,4 +1,3 @@
-# DE-ONBOARDED from actions.lock: immutable reusable calls use the callee lock.
 # SPDX-License-Identifier: MPL-2.0
 # CI gate: thin caller of the estate's interim gate, a reusable workflow in hyperpolymath/proven-cicd-and-workflows.
 # It emits the commit status `CI/gate`. Every rule about this file (triggers, the pin, the job ids, the lock entry,
