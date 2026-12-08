@@ -60,15 +60,19 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  statuses: write
   actions: read
   contents: read
   pull-requests: read
 
 jobs:
   gate:
+    permissions:
+      statuses: write
+      actions: read
+      contents: read
+      pull-requests: read
     if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.name != 'CI gate')
-    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/ci-gate.yml@09878f2a2c0a8907cc69fe48973ea604753ecab1 # cicd-suite ci-gate
+    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/ci-gate.yml@f9adb57fb333d2835ca9ec6332677f9e3a3e39ae # cicd-suite ci-gate
     with:
       context: "CI/gate"
       # timeout_minutes: 180   # how long a missing check keeps the gate pending
@@ -82,7 +86,12 @@ jobs:
   # Because a pull request can edit this file, the Gate tamper guard (ci-gate-tamper-guard.yml, run from
   # the default branch) fails a pull request that touches gate files unless the owner has approved it.
   gate-pr:
+    permissions:
+      statuses: write
+      actions: read
+      contents: read
+      pull-requests: read
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/ci-gate.yml@09878f2a2c0a8907cc69fe48973ea604753ecab1 # cicd-suite ci-gate
+    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/ci-gate.yml@f9adb57fb333d2835ca9ec6332677f9e3a3e39ae # cicd-suite ci-gate
     with:
       context: "CI/gate"
