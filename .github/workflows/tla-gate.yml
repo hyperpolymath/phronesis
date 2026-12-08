@@ -16,8 +16,8 @@
 #
 # Require `tla / TLA+ verdict` (it replaces "TLC model-check (BFT safety)").
 #
-# Full-SHA pin; this repository has no actions.lock, so there is nothing to
-# de-onboard. No `secrets:`: the gate needs only `contents: read`.
+# Full-SHA suite caller. The cfg guard runs in tla-cfg-guard.yml.
+# The gate needs only `contents: read`.
 name: TLA+ Gate
 
 on:
