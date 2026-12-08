@@ -16,6 +16,7 @@ workflows:
     '.github/workflows/conformance.yml':
         - 'actions/checkout@v7.0.1'
         - 'erlef/setup-beam@v1.24.1'
+    '.github/workflows/copilot-setup-steps.yml': []
     '.github/workflows/dependabot-automerge.yml':
         - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/dogfood-gate.yml':
