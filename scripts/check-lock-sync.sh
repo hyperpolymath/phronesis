@@ -445,7 +445,12 @@ FNR == 1 { wf = FILENAME; stepind = -1; blkind = -1; datablk = -1 }
   if (raw != "") {
     gsub(/^["\047]|["\047]$/, "", raw)
     gsub(/[[:space:]]+$/, "", raw)
-    if (raw ~ /^\$\//) { dollar[wf] = dollar[wf] " " raw; next }   # known corruption
+    if (raw ~ /^\$\//) {
+      # GitHub accepts a same-commit workflow path at job level without a ref.
+      if (stepind >= 0 || line ~ /^[[:space:]]*-/ || raw !~ /^\$\/\.github\/workflows\/[^\/@]+\.ya?ml$/)
+        dollar[wf] = dollar[wf] " " raw
+      next
+    }
     n = norm(raw)
     if (n != "") { uses[wf, ck(n)] = 1; useslist[wf] = useslist[wf] " " n }
     # Clause 5's exception needs to know HOW a ref is used: as the target of a

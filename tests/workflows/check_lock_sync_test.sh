@@ -113,6 +113,14 @@ fresh
 sed -i 's#./local-action#$/local-action#' "$work/current/ci.yml"
 expect 1 'invalid local-action rewrite' 'corrupt dollar-slash local action fails'
 fresh
+sed -i 's#Owner/Repo/.github/workflows/check.yml@v1#$/.github/workflows/check.yml#' "$work/current/ci.yml"
+expect 0 'OK' 'job-level same-commit reusable workflow is local'
+sed -i 's#check.yml$#check.yml@v1#' "$work/current/ci.yml"
+expect 1 'invalid local-action rewrite' 'same-commit workflow cannot also select a ref'
+fresh
+sed -i 's#./local-action#$/.github/workflows/check.yml#' "$work/current/ci.yml"
+expect 1 'invalid local-action rewrite' 'a workflow-shaped step is still a step'
+fresh
 sed -i "s/'v0.0.3'/'v0.0.2'/" "$work/current/actions.lock"
 expect 1 'INVALID VERSION' 'old lock format is refused'
 fresh
