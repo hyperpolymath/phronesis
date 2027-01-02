@@ -37,7 +37,7 @@ jobs:
       # Installs elan + the toolchain from lean-toolchain, then runs `lake build`.
       # No test/lint targets and no Mathlib in this project, so those are off.
       - name: Build + verify Lean proofs
-        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         with:
           lake-package-directory: academic/formal-verification/lean4
           build: "true"
